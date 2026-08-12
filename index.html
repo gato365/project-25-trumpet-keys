@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Trumpet Scale Fingerings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+
+<header>
+  <h1>Trumpet Scales</h1>
+  <button class="sound-btn" id="soundBtn">Sound off</button>
+</header>
+
+<div class="keys" id="keys"></div>
+
+<div class="mode-row">
+  <button class="mode-btn active" data-mode="major">Major</button>
+  <button class="mode-btn" data-mode="minor">Natural Minor</button>
+</div>
+
+<div class="view-row">
+  <button class="view-btn active" data-view="step">Step Through</button>
+  <button class="view-btn" data-view="chart">See All Notes</button>
+</div>
+
+<div class="tempo-label">Speed</div>
+<div class="tempo-row" id="tempoRow"></div>
+
+<div class="play-row">
+  <button class="play-btn" id="playBtn">&#9654; Play Scale</button>
+</div>
+
+<div class="chart" id="chart"></div>
+
+<div class="stage" id="stage" tabindex="0" aria-label="Current note. Tap to go to next note.">
+  <div class="scale-label" id="scaleLabel">C Major</div>
+  <div class="note-name" id="noteName">C</div>
+  <div class="fingering-text" id="fingText">Open</div>
+  <div class="valves">
+    <div class="valve" id="v1"><div class="piston"></div><div class="valve-num">1</div></div>
+    <div class="valve" id="v2"><div class="piston"></div><div class="valve-num">2</div></div>
+    <div class="valve" id="v3"><div class="piston"></div><div class="valve-num">3</div></div>
+  </div>
+  <div class="tap-hint">Tap anywhere here for the next note</div>
+</div>
+
+<div class="strip" id="strip"></div>
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn">&#8592; Back</button>
+  <button class="nav-btn primary" id="nextBtn">Next &#8594;</button>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

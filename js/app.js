@@ -35,6 +35,8 @@ function spellScale(tonic, mode){
   let tonicMidi = 55 + ((tonicPc - 55 % 12 + 24) % 12);
   // simpler: find midi in range 55..66 with this pitch class
   for(let m=55;m<=66;m++){ if(m%12===tonicPc%12){ tonicMidi=m; break; } }
+  // Keep upper-register G and A (including their accidentals) in octave 4.
+  if(tonicMidi >= 55 && tonicMidi <= 58) tonicMidi += 12;
   const li = LETTERS.indexOf(tonicLetter);
   const notes = [];
   for(let i=0;i<8;i++){
@@ -45,7 +47,7 @@ function spellScale(tonic, mode){
     if(diff>6) diff-=12;
     if(diff<-6) diff+=12;
     const acc = diff===0 ? "" : diff===1 ? "♯" : diff===-1 ? "♭" : diff===2 ? "𝄪" : "𝄫";
-    notes.push({ name:letter, acc, midi });
+    notes.push({ name:letter, acc, midi, octave:Math.floor(midi / 12) - 1 });
   }
   return notes;
 }
@@ -64,7 +66,8 @@ function render(){
   document.getElementById("scaleLabel").textContent =
     state.key + " " + (state.mode==="major" ? "Major" : "Natural Minor");
   document.getElementById("noteName").innerHTML =
-    n.name + (n.acc ? "<sup>"+n.acc+"</sup>" : "");
+    n.name + (n.acc ? "<sup>"+n.acc+"</sup>" : "")
+    + '<span class="note-octave">'+n.octave+'</span>';
   document.getElementById("fingText").textContent = fingLabel(f);
   [1,2,3].forEach(v=>{
     document.getElementById("v"+v).classList.toggle("pressed", f.includes(v));
@@ -86,7 +89,8 @@ function buildStrip(){
     const f = FING[n.midi] || [];
     const el = document.createElement("button");
     el.className = "step";
-    el.innerHTML = '<div class="step-note">'+n.name+(n.acc||"")+'</div>'
+    el.innerHTML = '<div class="step-note">'+n.name+(n.acc||"")
+                 + '<span class="step-octave">'+n.octave+'</span></div>'
                  + '<div class="step-fing">'+fingShort(f)+'</div>';
     el.addEventListener("click", ()=>{ state.idx=i; render(); playNote(); });
     strip.appendChild(el);
@@ -109,7 +113,8 @@ function buildChart(){
     valves += '</div>';
     card.innerHTML =
       '<div class="card-degree">'+DEGREES[i]+'</div>'
-      + '<div class="card-note">'+n.name+(n.acc?'<sup>'+n.acc+'</sup>':'')+'</div>'
+      + '<div class="card-note">'+n.name+(n.acc?'<sup>'+n.acc+'</sup>':'')
+      + '<span class="card-octave">'+n.octave+'</span></div>'
       + valves
       + '<div class="card-fing">'+fingLabel(f)+'</div>';
     card.addEventListener("click", ()=>{ state.idx=i; render(); playNote(); });

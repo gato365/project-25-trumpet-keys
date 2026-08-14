@@ -70,6 +70,10 @@
     margin-bottom:4px;
   }
   .note-name sup{font-size:.45em;color:var(--brass-bright)}
+  .note-octave{
+    font-family:'Inter',sans-serif;font-size:.22em;font-weight:600;
+    color:var(--muted);margin-left:.12em;
+  }
   .fingering-text{
     font-size:1rem;color:var(--brass-bright);font-weight:600;letter-spacing:.08em;
     margin-bottom:18px;min-height:1.3em;
@@ -113,6 +117,7 @@
   }
   .step.current{border-color:var(--brass);background:var(--panel-2)}
   .step-note{font-weight:600;font-size:.85rem;color:var(--cream)}
+  .step-octave{font-size:.72em;color:var(--muted);margin-left:1px}
   .step.current .step-note{color:var(--brass-bright)}
   .step-fing{font-size:.68rem;color:var(--muted);margin-top:2px;letter-spacing:.06em}
 
@@ -175,6 +180,10 @@
     font-size:2.4rem;line-height:1;color:var(--cream);margin-bottom:8px;
   }
   .card-note sup{font-size:.5em;color:var(--brass-bright)}
+  .card-octave{
+    font-family:'Inter',sans-serif;font-size:.36em;font-weight:600;
+    color:var(--muted);margin-left:.12em;
+  }
   .mini-valves{display:flex;justify-content:center;gap:8px;margin-bottom:7px}
   .mini-valve{
     width:26px;height:26px;border-radius:50%;
